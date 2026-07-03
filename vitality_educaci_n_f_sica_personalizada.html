@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitality | Educación Física Personalizada</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --bg-color: #FDFBF7;
+            --primary: #4A6741;
+            --secondary: #D98C5F;
+            --text-main: #2D3436;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(74, 103, 65, 0.1);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .custom-shadow {
+            box-shadow: 0 10px 30px -10px rgba(74, 103, 65, 0.2);
+        }
+
+        /* Iconos simulados con CSS */
+        .icon-circle {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-[#4A6741] rounded-full flex items-center justify-center text-white font-bold text-xl">V</div>
+                    <span class="text-2xl font-bold tracking-tighter text-[#4A6741]">VITALITY</span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="#inicio" class="nav-link">Inicio</a>
+                    <a href="#beneficios" class="nav-link">Beneficios</a>
+                    <a href="#servicios" class="nav-link">Planes</a>
+                    <a href="#sobre-mi" class="nav-link">Sobre Mí</a>
+                    <a href="#contacto" class="px-5 py-2 bg-[#D98C5F] text-white rounded-full hover:bg-[#c47a4f] transition-all transform hover:scale-105">Reserva Clase Gratis</a>
+                </div>
+                <div class="md:hidden text-2xl">☰</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="pt-32 pb-20 px-4">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-block px-4 py-1.5 bg-[#4A6741]/10 text-[#4A6741] rounded-full text-sm font-semibold tracking-wide">
+                    EDUCACIÓN FÍSICA CONSCIENTE
+                </div>
+                <h1 id="hero-title" class="text-5xl md:text-6xl font-bold leading-tight">
+                    Transforma tu vida a través del <span class="text-[#D98C5F]">Movimiento Personalizado</span>
+                </h1>
+                <p class="text-lg text-stone-600 max-w-lg leading-relaxed">
+                    No adaptes tu vida al ejercicio, adaptamos el ejercicio a tu vida. Diseñamos planes 100% únicos basados en tu biometría, metas y disponibilidad real.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="scrollToContact()" class="px-8 py-4 bg-[#4A6741] text-white rounded-xl font-bold text-lg hover:shadow-lg transition-all">
+                        Empieza tu Cambio Hoy
+                    </button>
+                    <button onclick="scrollToServices()" class="px-8 py-4 border-2 border-stone-200 rounded-xl font-bold text-lg hover:bg-stone-50 transition-all">
+                        Ver Nuestros Planes
+                    </button>
+                </div>
+                <div class="flex items-center space-x-4 pt-4">
+                    <div class="flex -space-x-3">
+                        <div class="w-10 h-10 rounded-full border-2 border-white bg-stone-300 flex items-center justify-center text-[10px]">👤</div>
+                        <div class="w-10 h-10 rounded-full border-2 border-white bg-stone-400 flex items-center justify-center text-[10px]">👤</div>
+                        <div class="w-10 h-10 rounded-full border-2 border-white bg-stone-500 flex items-center justify-center text-[10px]">👤</div>
+                    </div>
+                    <p class="text-sm text-stone-500"><strong>+500 vidas</strong> transformadas en el último año</p>
+                </div>
+            </div>
+
+            <!-- Visualización de Impacto -->
+            <div class="glass-card p-8 rounded-3xl custom-shadow">
+                <h3 class="text-xl font-bold mb-4 text-center">Tu Trayectoria de Bienestar</h3>
+                <p class="text-sm text-stone-500 mb-6 text-center italic">Personalizado vs. Plan Genérico</p>
+                <div class="chart-container">
+                    <canvas id="progressionChart"></canvas>
+                </div>
+                <div class="mt-6 grid grid-cols-2 gap-4">
+                    <div class="bg-white p-3 rounded-xl border border-stone-100">
+                        <div class="text-xs text-stone-400 uppercase">Eficiencia</div>
+                        <div class="text-xl font-bold text-[#4A6741]">+45%</div>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-stone-100">
+                        <div class="text-xs text-stone-400 uppercase">Consistencia</div>
+                        <div class="text-xl font-bold text-[#D98C5F]">92%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios (¿Por qué elegirnos?) -->
+    <section id="beneficios" class="py-24 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">¿Por qué un Plan Personalizado?</h2>
+            <p class="text-stone-600 mb-16 max-w-2xl mx-auto">
+                La ciencia demuestra que la individualización es la clave para evitar el abandono y prevenir lesiones a largo plazo.
+            </p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 shadow-sm border border-stone-100 text-left group">
+                    <div class="icon-circle group-hover:scale-110 transition-transform">🎯</div>
+                    <h4 class="text-xl font-bold mb-3">Resultados Reales</h4>
+                    <p class="text-stone-500 text-sm">Evaluamos tu punto de partida para trazar la ruta más corta y segura hacia tu meta.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 shadow-sm border border-stone-100 text-left group">
+                    <div class="icon-circle group-hover:scale-110 transition-transform">🛡️</div>
+                    <h4 class="text-xl font-bold mb-3">Prevención Total</h4>
+                    <p class="text-stone-500 text-sm">Técnica impecable supervisada para asegurar que cada repetición sume a tu salud.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 shadow-sm border border-stone-100 text-left group">
+                    <div class="icon-circle group-hover:scale-110 transition-transform">⏱️</div>
+                    <h4 class="text-xl font-bold mb-3">Flexibilidad Total</h4>
+                    <p class="text-stone-500 text-sm">Online o presencial. Tu entrenamiento se ajusta a tu agenda, no al revés.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 shadow-sm border border-stone-100 text-left group">
+                    <div class="icon-circle group-hover:scale-110 transition-transform">🧡</div>
+                    <h4 class="text-xl font-bold mb-3">Apoyo Integral</h4>
+                    <p class="text-stone-500 text-sm">Motivación constante. No eres un número más, eres parte de nuestro equipo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Explorador de Planes -->
+    <section id="servicios" class="py-24 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Encuentra el Plan Perfecto</h2>
+                <p class="text-stone-600">Interactúa con los planes para ver el enfoque de cada modalidad</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 items-start">
+                <!-- Selectores de Planes -->
+                <div class="lg:col-span-2 grid md:grid-cols-1 gap-6">
+                    <div onclick="updatePlanView('personal')" class="plan-card cursor-pointer p-6 rounded-2xl border-2 border-stone-100 hover:border-[#4A6741] bg-white transition-all active-plan shadow-md" id="card-personal">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-2xl font-bold">Entrenamiento 1 a 1</h3>
+                            <span class="text-[#D98C5F] font-bold">Presencial</span>
+                        </div>
+                        <p class="text-stone-500 mb-4">Máxima atención y corrección técnica en tiempo real. Ideal para quienes buscan excelencia en cada movimiento.</p>
+                        <ul class="space-y-2 text-sm text-stone-600 mb-4">
+                            <li>✓ Evaluación postural completa</li>
+                            <li>✓ Seguimiento nutricional básico</li>
+                            <li>✓ Ajustes de carga inmediatos</li>
+                        </ul>
+                    </div>
+
+                    <div onclick="updatePlanView('online')" class="plan-card cursor-pointer p-6 rounded-2xl border-2 border-stone-100 hover:border-[#4A6741] bg-white transition-all shadow-sm" id="card-online">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-2xl font-bold">Asesoría Online</h3>
+                            <span class="text-[#4A6741] font-bold">Digital</span>
+                        </div>
+                        <p class="text-stone-500 mb-4">Autonomía con guía experta. Recibe tu planificación en video y soporte continuo vía app.</p>
+                        <ul class="space-y-2 text-sm text-stone-600 mb-4">
+                            <li>✓ Rutinas en video HD</li>
+                            <li>✓ Chat directo con el coach</li>
+                            <li>✓ Seguimiento semanal de métricas</li>
+                        </ul>
+                    </div>
+
+                    <div onclick="updatePlanView('grupal')" class="plan-card cursor-pointer p-6 rounded-2xl border-2 border-stone-100 hover:border-[#4A6741] bg-white transition-all shadow-sm" id="card-grupal">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-2xl font-bold">Grupos Reducidos</h3>
+                            <span class="text-blue-500 font-bold">Comunidad</span>
+                        </div>
+                        <p class="text-stone-500 mb-4">Motivación colectiva con atención personalizada. Máximo 4 personas por sesión.</p>
+                        <ul class="space-y-2 text-sm text-stone-600 mb-4">
+                            <li>✓ Ambiente dinámico y social</li>
+                            <li>✓ Costo más accesible</li>
+                            <li>✓ Horarios fijos programados</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Visualización Dinámica del Plan -->
+                <div class="glass-card p-8 rounded-3xl sticky top-28 border border-stone-200">
+                    <h4 class="text-xl font-bold mb-6 text-center" id="chart-title">Análisis del Plan Personal</h4>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="planChart"></canvas>
+                    </div>
+                    <div class="mt-8 text-center">
+                        <button onclick="scrollToContact()" class="w-full py-3 bg-[#D98C5F] text-white rounded-xl font-bold hover:bg-[#c47a4f] transition-all">
+                            Me interesa este plan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Mí -->
+    <section id="sobre-mi" class="py-24 bg-[#4A6741] text-white overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <div class="w-full aspect-square bg-stone-200 rounded-3xl overflow-hidden shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
+                    <!-- Espacio para foto - Representado con estilo -->
+                    <div class="w-full h-full flex items-center justify-center text-8xl text-stone-400 font-bold bg-stone-100">
+                        👨‍🏫
+                    </div>
+                </div>
+                <div class="absolute -bottom-6 -right-6 bg-[#D98C5F] p-8 rounded-2xl shadow-xl hidden lg:block">
+                    <p class="text-4xl font-bold italic">"El movimiento es medicina."</p>
+                </div>
+            </div>
+            <div class="space-y-6">
+                <h2 class="text-4xl font-bold">Conoce a tu Coach</h2>
+                <h3 class="text-2xl text-stone-200">Lic. Carlos Rivera</h3>
+                <p class="text-stone-100 text-lg leading-relaxed">
+                    Soy Licenciado en Ciencias de la Actividad Física con más de 10 años ayudando a personas a redescubrir sus capacidades. Mi filosofía se basa en que el ejercicio debe ser una celebración de lo que tu cuerpo puede hacer, no un castigo por lo que comiste.
+                </p>
+                <div class="grid grid-cols-2 gap-4 pt-4">
+                    <div class="border-l-4 border-[#D98C5F] pl-4">
+                        <p class="text-xs uppercase text-stone-300">Certificación</p>
+                        <p class="font-bold">NSCA Certified Personal Trainer</p>
+                    </div>
+                    <div class="border-l-4 border-[#D98C5F] pl-4">
+                        <p class="text-xs uppercase text-stone-300">Especialidad</p>
+                        <p class="font-bold">Biomecánica & Salud Funcional</p>
+                    </div>
+                </div>
+                <div class="flex space-x-6 pt-6">
+                    <span class="text-4xl">🎓</span>
+                    <span class="text-4xl">🏋️</span>
+                    <span class="text-4xl">🥗</span>
+                    <span class="text-4xl">📱</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="py-24 px-4 bg-stone-50">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-16 italic">Historias de Éxito Real</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 italic relative">
+                    <span class="text-6xl text-[#4A6741]/10 absolute top-4 left-4">“</span>
+                    <p class="text-stone-600 mb-6 relative z-10">"Nunca pensé que disfrutaría hacer ejercicio hasta que empecé este plan. La personalización hizo toda la diferencia."</p>
+                    <p class="font-bold text-[#4A6741]">María, 35 años</p>
+                    <p class="text-xs text-stone-400">Bajó 12kg en 6 meses</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 italic relative">
+                    <span class="text-6xl text-[#4A6741]/10 absolute top-4 left-4">“</span>
+                    <p class="text-stone-600 mb-6 relative z-10">"Mi dolor de espalda desapareció en solo 3 semanas. La técnica lo es todo y Carlos es un experto en eso."</p>
+                    <p class="font-bold text-[#4A6741]">Juan P., 42 años</p>
+                    <p class="text-xs text-stone-400">Recuperación Funcional</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 italic relative">
+                    <span class="text-6xl text-[#4A6741]/10 absolute top-4 left-4">“</span>
+                    <p class="text-stone-600 mb-6 relative z-10">"Las clases online son súper completas. Siento que tengo al entrenador en mi sala cada día."</p>
+                    <p class="font-bold text-[#4A6741]">Elena R., 29 años</p>
+                    <p class="text-xs text-stone-400">Plan de Tonificación</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-24 px-4">
+        <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row border border-stone-100">
+            <div class="md:w-1/3 bg-[#4A6741] p-10 text-white space-y-8">
+                <h3 class="text-2xl font-bold">¡Hablemos!</h3>
+                <p class="text-stone-200">Estamos listos para diseñar tu mejor versión.</p>
+                <div class="space-y-4">
+                    <p class="flex items-center space-x-3 text-sm"><span>📍</span> <span>Calle Vitalidad 123</span></p>
+                    <p class="flex items-center space-x-3 text-sm"><span>📞</span> <span>+34 600 000 000</span></p>
+                    <p class="flex items-center space-x-3 text-sm"><span>✉️</span> <span>hola@vitality.com</span></p>
+                </div>
+                <div class="pt-8">
+                    <div class="flex space-x-4">
+                        <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">IG</span>
+                        <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">FB</span>
+                        <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">TK</span>
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-2/3 p-10">
+                <form id="contactForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-stone-500 uppercase mb-2">Nombre</label>
+                            <input type="text" class="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:border-[#4A6741] transition-all" placeholder="Tu nombre">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-500 uppercase mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:border-[#4A6741] transition-all" placeholder="hola@ejemplo.com">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-stone-500 uppercase mb-2">¿Cuál es tu objetivo principal?</label>
+                        <select class="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:border-[#4A6741] transition-all">
+                            <option>Perder Peso</option>
+                            <option>Ganar Músculo</option>
+                            <option>Mejorar Salud / Espalda</option>
+                            <option>Rendimiento Deportivo</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-stone-500 uppercase mb-2">Mensaje</label>
+                        <textarea rows="4" class="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:border-[#4A6741] transition-all" placeholder="Cuéntanos un poco sobre ti..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 bg-[#D98C5F] text-white rounded-xl font-bold text-lg hover:bg-[#c47a4f] transition-all transform hover:scale-[1.02]">
+                        Solicitar Consulta Gratuita
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-stone-900 text-stone-400 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:row justify-between items-center space-y-8 md:space-y-0">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-stone-700 rounded-full flex items-center justify-center text-white font-bold">V</div>
+                <span class="text-xl font-bold tracking-tighter text-white">VITALITY</span>
+            </div>
+            <div class="flex space-x-8 text-sm">
+                <a href="#" class="hover:text-white transition-colors">Privacidad</a>
+                <a href="#" class="hover:text-white transition-colors">Términos</a>
+                <a href="#" class="hover:text-white transition-colors">Cookies</a>
+            </div>
+            <p class="text-sm">© 2026 Vitality S.L. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Configuración de Charts
+        let progressionChart, planChart;
+
+        function initCharts() {
+            // Chart 1: Progresión de Salud
+            const ctxProg = document.getElementById('progressionChart').getContext('2d');
+            progressionChart = new Chart(ctxProg, {
+                type: 'line',
+                data: {
+                    labels: ['Mes 1', 'Mes 2', 'Mes 3', 'Mes 4', 'Mes 5', 'Mes 6'],
+                    datasets: [{
+                        label: 'Plan Vitality (Pers.)',
+                        data: [10, 25, 50, 75, 88, 95],
+                        borderColor: '#4A6741',
+                        backgroundColor: 'rgba(74, 103, 65, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 4,
+                        pointRadius: 6,
+                        pointBackgroundColor: '#4A6741'
+                    }, {
+                        label: 'Plan Genérico',
+                        data: [10, 20, 30, 35, 40, 38],
+                        borderColor: '#D1D5DB',
+                        borderDash: [5, 5],
+                        fill: false,
+                        tension: 0.4,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    },
+                    scales: {
+                        y: { 
+                            beginAtZero: true, 
+                            title: { display: true, text: 'Bienestar / Metas (%)' },
+                            ticks: { callback: v => v + '%' }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Enfoque de Planes
+            const ctxPlan = document.getElementById('planChart').getContext('2d');
+            planChart = new Chart(ctxPlan, {
+                type: 'radar',
+                data: {
+                    labels: ['Fuerza', 'Cardio', 'Flexibilidad', 'Técnica', 'Seguimiento', 'Comunidad'],
+                    datasets: [{
+                        label: 'Intensidad de Enfoque',
+                        data: [95, 70, 80, 100, 95, 30],
+                        backgroundColor: 'rgba(217, 140, 95, 0.2)',
+                        borderColor: '#D98C5F',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#D98C5F'
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    scales: {
+                        r: {
+                            angleLines: { display: false },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        const planData = {
+            personal: {
+                title: 'Análisis: Personal 1 a 1',
+                stats: [95, 70, 80, 100, 95, 30],
+                color: '#D98C5F'
+            },
+            online: {
+                title: 'Análisis: Asesoría Online',
+                stats: [80, 80, 70, 60, 85, 40],
+                color: '#4A6741'
+            },
+            grupal: {
+                title: 'Análisis: Grupal Reducido',
+                stats: [75, 90, 65, 75, 60, 100],
+                color: '#3B82F6'
+            }
+        };
+
+        function updatePlanView(type) {
+            const data = planData[type];
+            
+            // Actualizar interfaz
+            document.getElementById('chart-title').innerText = data.title;
+            
+            // Actualizar Chart
+            planChart.data.datasets[0].data = data.stats;
+            planChart.data.datasets[0].borderColor = data.color;
+            planChart.data.datasets[0].backgroundColor = data.color + '33';
+            planChart.update();
+
+            // Estilos de tarjetas
+            document.querySelectorAll('.plan-card').forEach(card => {
+                card.classList.remove('border-[#4A6741]', 'shadow-md', 'active-plan');
+                card.classList.add('border-stone-100', 'shadow-sm');
+            });
+            const activeCard = document.getElementById('card-' + type);
+            activeCard.classList.remove('border-stone-100', 'shadow-sm');
+            activeCard.classList.add('border-[#4A6741]', 'shadow-md', 'active-plan');
+        }
+
+        function scrollToContact() {
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToServices() {
+            document.getElementById('servicios').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Simulación de envío de formulario
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = '¡Enviado con éxito! 🎉';
+            btn.disabled = true;
+            btn.classList.add('bg-green-600');
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.disabled = false;
+                btn.classList.remove('bg-green-600');
+                e.target.reset();
+            }, 3000);
+        });
+
+        window.onload = initCharts;
+    </script>
+</body>
+</html>
